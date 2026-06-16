@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+<h1 id="question"></h1>
+<p id="option"></p>
+<h3 id="res"></h3>
+<script>
+   let question = document.getElementById("question");
+   let option = document.getElementById("option");
+   let res = document.getElementById("res");
+   let quiz =[
+    {question:"what is your name?", option:["Alice", "Bob", "Charlie", "David"],
+      ans:3,
+    },
+    {question:"what is your favoraytr dish?",option:["pizza","burger","pasta","sushi"] ,ans:3},
+    {question:"what is youe favoristr color?",option:["red","blue","green","yellow"], ans:2},
+   ];
+   let i= 0;
+   let score =0;
+   function show(){
+    question.innerText =quiz[i].question;
+    option.innerHTML="";
+    quiz[i].option.forEach((item,index)=>{
+      option.innerHTML+=
+      `<button onclick="check(${index})">${item}</button><br>`;
+    });
+   }
+   function check (index){
+    if(index===quiz[i].ans){
+      score++;
+    }
+    i++;
+    if(i<quiz.length){
+      show();
+    }else{
+      question.innerText = "Quiz Finished!";
+      option.innerHTML = "";
+      res.innerHTML = `Score: ${score}/${quiz.length}`;
+    }
+  }
+  show();
+
+</script>
+</body>
+</html>
